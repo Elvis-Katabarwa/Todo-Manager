@@ -3,7 +3,7 @@ import { Todo } from "../DB_Config/schemas.js";
 
 const router = express.Router();
 
-router.get("/todos", async (_req, res) => {
+router.get("/getTodos", async (_req, res) => {
   try {
     const todos = await Todo.find();
 
@@ -18,7 +18,7 @@ router.get("/todos", async (_req, res) => {
   }
 });
 
-router.post("/todos", async (req, res) => {
+router.post("/createTodos", async (req, res) => {
   try {
     const { title, description } = req.body;
 
@@ -43,7 +43,7 @@ router.post("/todos", async (req, res) => {
     res.status(error.status || 500).json({ error: "Failed to fetch data." });
   }
 });
-router.put("/todos/:id", async (req, res) => {
+router.put("/updateTodo/:id", async (req, res) => {
   try {
     const { id } = req.params;
     const { title, description } = req.body;
@@ -67,6 +67,28 @@ router.put("/todos/:id", async (req, res) => {
   } catch (error) {
     console.log(`There was error: ${error.message}`);
     res.status(error.status || 500).json({ error: "Failed to fetch data." });
+  }
+});
+router.delete("/deleteTodo/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const deletedTodo = await Todo.findByIdAndDelete(id);
+
+    if (!deletedTodo) {
+      return res
+        .status(404)
+        .json({ message: "Todo was not found. Please try again." });
+    }
+    res.status(204).json({
+      success: true,
+      message: "The todo was deleted successfully.",
+    });
+  } catch (error) {
+    console.log(`There was error: ${error.message}`);
+    res
+      .status(error.status || 500)
+      .json({ success: false, message: "Failed to delete the todo." });
   }
 });
 
