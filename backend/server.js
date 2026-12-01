@@ -1,5 +1,5 @@
 import express from "express";
-// import cors from "cors";
+import cors from "cors";
 import dotenv from "dotenv";
 import todoRoutes from "./Routes/todo_routes.js";
 import { connectDB } from "./DB_Config/mongoDB_Config.js";
@@ -10,11 +10,11 @@ const PORT = process.env.PORT || 4000;
 
 const app = express();
 
-// app.use(
-//   cors({
-//     origin: "http://localhost:5173",
-//   }),
-// );
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+  }),
+);
 
 app.use(express.json());
 
